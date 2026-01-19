@@ -1,5 +1,10 @@
-import { Restaurant } from "@/data/menuData";
 import heroBanner from "@/assets/hero-banner.jpg";
+
+interface Restaurant {
+  name: string;
+  description: string;
+  bannerUrl?: string;
+}
 
 interface MenuHeaderProps {
   restaurant: Restaurant;
@@ -11,7 +16,7 @@ export function MenuHeader({ restaurant }: MenuHeaderProps) {
       {/* Hero Banner */}
       <div className="relative h-[50vh] min-h-[320px] max-h-[500px] overflow-hidden">
         <img
-          src={heroBanner}
+          src={restaurant.bannerUrl || heroBanner}
           alt={`${restaurant.name} ambiance`}
           className="absolute inset-0 h-full w-full object-cover"
         />

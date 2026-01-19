@@ -1,5 +1,19 @@
-import { Restaurant } from "@/data/menuData";
 import { MapPin, Phone, Mail, Globe, Clock, Instagram, Facebook, Twitter } from "lucide-react";
+
+interface Restaurant {
+  name: string;
+  description: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  hoursOfOperation?: string;
+  socialLinks?: {
+    facebook?: string;
+    instagram?: string;
+    twitter?: string;
+  };
+}
 
 interface MenuFooterProps {
   restaurant: Restaurant;
@@ -43,23 +57,25 @@ export function MenuFooter({ restaurant }: MenuFooterProps) {
         )}
 
         {/* Contact Info */}
-        <div className="mb-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
-          {contactItems.map(({ icon: Icon, value, href }, index) => (
-            <a
-              key={index}
-              href={href}
-              target={href?.startsWith("http") ? "_blank" : undefined}
-              rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
-            >
-              <Icon className="h-4 w-4" />
-              <span>{value}</span>
-            </a>
-          ))}
-        </div>
+        {contactItems.length > 0 && (
+          <div className="mb-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
+            {contactItems.map(({ icon: Icon, value, href }, index) => (
+              <a
+                key={index}
+                href={href}
+                target={href?.startsWith("http") ? "_blank" : undefined}
+                rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Icon className="h-4 w-4" />
+                <span>{value}</span>
+              </a>
+            ))}
+          </div>
+        )}
 
         {/* Social Links */}
-        {restaurant.socialLinks && Object.keys(restaurant.socialLinks).length > 0 && (
+        {restaurant.socialLinks && Object.values(restaurant.socialLinks).some(Boolean) && (
           <div className="mb-8 flex justify-center gap-4">
             {Object.entries(restaurant.socialLinks).map(([platform, url]) => {
               const Icon = socialIcons[platform as keyof typeof socialIcons];

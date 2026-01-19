@@ -1,6 +1,24 @@
 import { forwardRef } from "react";
-import { Category } from "@/data/menuData";
 import { MenuItemCard } from "./MenuItemCard";
+
+interface MenuItem {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  imageUrl?: string;
+  isAvailable: boolean;
+  tags?: string[];
+  dietaryInfo?: string[];
+  spiceLevel?: number;
+}
+
+interface Category {
+  id: string;
+  name: string;
+  description?: string;
+  items: MenuItem[];
+}
 
 interface CategorySectionProps {
   category: Category;
