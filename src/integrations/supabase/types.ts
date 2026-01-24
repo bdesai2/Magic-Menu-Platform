@@ -53,6 +53,13 @@ export type Database = {
             referencedRelation: "restaurants"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "categories_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants_public"
+            referencedColumns: ["id"]
+          },
         ]
       }
       menu_items: {
@@ -206,7 +213,75 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      restaurants_public: {
+        Row: {
+          address: string | null
+          banner_url: string | null
+          created_at: string | null
+          currency: string | null
+          currency_symbol: string | null
+          description: string | null
+          email: string | null
+          facebook_url: string | null
+          hours_of_operation: string | null
+          id: string | null
+          instagram_url: string | null
+          is_active: boolean | null
+          logo_url: string | null
+          name: string | null
+          phone: string | null
+          primary_color: string | null
+          slug: string | null
+          twitter_url: string | null
+          updated_at: string | null
+          website: string | null
+        }
+        Insert: {
+          address?: string | null
+          banner_url?: string | null
+          created_at?: string | null
+          currency?: string | null
+          currency_symbol?: string | null
+          description?: string | null
+          email?: string | null
+          facebook_url?: string | null
+          hours_of_operation?: string | null
+          id?: string | null
+          instagram_url?: string | null
+          is_active?: boolean | null
+          logo_url?: string | null
+          name?: string | null
+          phone?: string | null
+          primary_color?: string | null
+          slug?: string | null
+          twitter_url?: string | null
+          updated_at?: string | null
+          website?: string | null
+        }
+        Update: {
+          address?: string | null
+          banner_url?: string | null
+          created_at?: string | null
+          currency?: string | null
+          currency_symbol?: string | null
+          description?: string | null
+          email?: string | null
+          facebook_url?: string | null
+          hours_of_operation?: string | null
+          id?: string | null
+          instagram_url?: string | null
+          is_active?: boolean | null
+          logo_url?: string | null
+          name?: string | null
+          phone?: string | null
+          primary_color?: string | null
+          slug?: string | null
+          twitter_url?: string | null
+          updated_at?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
