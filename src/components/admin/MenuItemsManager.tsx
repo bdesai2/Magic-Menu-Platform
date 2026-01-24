@@ -2,25 +2,20 @@ import { useState } from "react";
 import { useCategories } from "@/hooks/useCategories";
 import { useMenuItems } from "@/hooks/useMenuItems";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Pencil, Trash2, Loader2, ImageIcon } from "lucide-react";
 import { MenuItem } from "@/types/database";
 import { Badge } from "@/components/ui/badge";
+import { MenuItemForm } from "./MenuItemForm";
 
 interface MenuItemsManagerProps {
   restaurantId: string;
   selectedCategoryId: string | null;
   onCategorySelect: (id: string | null) => void;
 }
-
-const DIETARY_OPTIONS = ["vegetarian", "vegan", "gluten-free", "dairy-free", "nut-free"];
-const TAG_OPTIONS = ["chef-special", "popular", "new", "seasonal", "spicy"];
 
 export function MenuItemsManager({ restaurantId, selectedCategoryId, onCategorySelect }: MenuItemsManagerProps) {
   const { categories, isLoading: categoriesLoading } = useCategories(restaurantId);
@@ -94,124 +89,6 @@ export function MenuItemsManager({ restaurantId, selectedCategoryId, onCategoryS
     });
   };
 
-  const toggleArrayItem = (array: string[], item: string): string[] => {
-    return array.includes(item) 
-      ? array.filter(i => i !== item)
-      : [...array, item];
-  };
-
-  const ItemForm = ({ isEdit = false }: { isEdit?: boolean }) => (
-    <div className="space-y-4 pt-4">
-      <div className="space-y-2">
-        <Label>Title</Label>
-        <Input
-          value={formData.title}
-          onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-          placeholder="Grilled Salmon"
-        />
-      </div>
-      
-      <div className="space-y-2">
-        <Label>Description</Label>
-        <Textarea
-          value={formData.description || ""}
-          onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
-          placeholder="Fresh Atlantic salmon with lemon butter sauce..."
-          rows={3}
-        />
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label>Price</Label>
-          <Input
-            type="number"
-            step="0.01"
-            min="0"
-            value={formData.price}
-            onChange={(e) => setFormData(prev => ({ ...prev, price: parseFloat(e.target.value) || 0 }))}
-          />
-        </div>
-        <div className="space-y-2">
-          <Label>Spice Level (0-5)</Label>
-          <Input
-            type="number"
-            min="0"
-            max="5"
-            value={formData.spice_level}
-            onChange={(e) => setFormData(prev => ({ ...prev, spice_level: parseInt(e.target.value) || 0 }))}
-          />
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label>Image URL</Label>
-        <Input
-          value={formData.image_url || ""}
-          onChange={(e) => setFormData(prev => ({ ...prev, image_url: e.target.value }))}
-          placeholder="https://example.com/image.jpg"
-        />
-      </div>
-
-      <div className="space-y-2">
-        <Label>Tags</Label>
-        <div className="flex flex-wrap gap-2">
-          {TAG_OPTIONS.map(tag => (
-            <Badge
-              key={tag}
-              variant={formData.tags?.includes(tag) ? "default" : "outline"}
-              className="cursor-pointer"
-              onClick={() => setFormData(prev => ({ 
-                ...prev, 
-                tags: toggleArrayItem(prev.tags || [], tag) 
-              }))}
-            >
-              {tag}
-            </Badge>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label>Dietary Info</Label>
-        <div className="flex flex-wrap gap-2">
-          {DIETARY_OPTIONS.map(info => (
-            <Badge
-              key={info}
-              variant={formData.dietary_info?.includes(info) ? "default" : "outline"}
-              className="cursor-pointer"
-              onClick={() => setFormData(prev => ({ 
-                ...prev, 
-                dietary_info: toggleArrayItem(prev.dietary_info || [], info) 
-              }))}
-            >
-              {info}
-            </Badge>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between">
-        <Label>Available</Label>
-        <Switch
-          checked={formData.is_available}
-          onCheckedChange={(checked) => setFormData(prev => ({ ...prev, is_available: checked }))}
-        />
-      </div>
-
-      <Button 
-        onClick={isEdit ? handleUpdate : handleCreate} 
-        className="w-full"
-        disabled={(isEdit ? updateMenuItem.isPending : createMenuItem.isPending) || !formData.title}
-      >
-        {(isEdit ? updateMenuItem.isPending : createMenuItem.isPending) && (
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-        )}
-        {isEdit ? "Save Changes" : "Create Item"}
-      </Button>
-    </div>
-  );
-
   if (categoriesLoading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -263,7 +140,13 @@ export function MenuItemsManager({ restaurantId, selectedCategoryId, onCategoryS
                   <DialogHeader>
                     <DialogTitle>Create Menu Item</DialogTitle>
                   </DialogHeader>
-                  <ItemForm />
+                  <MenuItemForm
+                    formData={formData}
+                    onFormChange={setFormData}
+                    onSubmit={handleCreate}
+                    isSubmitting={createMenuItem.isPending}
+                    isEdit={false}
+                  />
                 </DialogContent>
               </Dialog>
             )}
@@ -357,7 +240,13 @@ export function MenuItemsManager({ restaurantId, selectedCategoryId, onCategoryS
           <DialogHeader>
             <DialogTitle>Edit Menu Item</DialogTitle>
           </DialogHeader>
-          <ItemForm isEdit />
+          <MenuItemForm
+            formData={formData}
+            onFormChange={setFormData}
+            onSubmit={handleUpdate}
+            isSubmitting={updateMenuItem.isPending}
+            isEdit={true}
+          />
         </DialogContent>
       </Dialog>
     </div>
