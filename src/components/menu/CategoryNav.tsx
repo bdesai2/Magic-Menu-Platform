@@ -1,5 +1,9 @@
-import { Category } from "@/data/menuData";
 import { cn } from "@/lib/utils";
+
+interface Category {
+  id: string;
+  name: string;
+}
 
 interface CategoryNavProps {
   categories: Category[];
