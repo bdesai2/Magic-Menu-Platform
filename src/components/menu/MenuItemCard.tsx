@@ -1,6 +1,17 @@
-import { MenuItem } from "@/data/menuData";
 import { Badge } from "@/components/ui/badge";
 import { Flame, Leaf, Star } from "lucide-react";
+
+interface MenuItem {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  imageUrl?: string;
+  isAvailable: boolean;
+  tags?: string[];
+  dietaryInfo?: string[];
+  spiceLevel?: number;
+}
 
 interface MenuItemCardProps {
   item: MenuItem;
